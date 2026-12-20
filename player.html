@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoodFM · Sample Player · NightLab NL-003</title>
+<style>
+  :root { color-scheme: dark; --bg:#161311; --card:#211c18; --line:#3a3029; --text:#f3ece1; --muted:#b9ada0; --accent:#e0a36b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 20% 0%, #2b211a 0%, var(--bg) 60%); color:var(--text); font-family:-apple-system,"PingFang SC","Helvetica Neue",sans-serif; line-height:1.6; }
+  main { max-width: 900px; margin: 0 auto; padding: 28px 20px 60px; }
+  header h1 { font-family: Georgia, "Songti SC", serif; font-weight: 500; font-size: 30px; margin: 0 0 6px; }
+  header p { color: var(--muted); margin: 0 0 4px; font-size: 14px; }
+  .hero { width:100%; border-radius: 14px; margin: 18px 0 6px; border:1px solid var(--line); }
+  h2 { font-size: 17px; font-weight: 600; margin: 30px 0 6px; color: var(--accent); }
+  .hint { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  .grid { display: flex; flex-direction: column; gap: 12px; }
+  .track { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .track h3 { margin: 0 0 2px; font-family: Georgia, "Songti SC", serif; font-weight: 500; font-size: 17px; }
+  .meta { color: var(--muted); font-size: 12.5px; margin: 0 0 8px; }
+  audio { width: 100%; }
+  .row { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  button { background:#2b241e; color:var(--text); border:1px solid var(--line); border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  a { color: var(--accent); }
+  footer { color: var(--muted); font-size: 12.5px; margin-top: 34px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .pill { display:inline-block; font-size:11px; padding:1px 6px; border-radius:999px; border:1px solid var(--line); color:var(--muted); margin-left:6px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>NL-003 · MoodFM — Sample Player</h1>
+    <p>听见喜欢的旋律，就写完这首歌。 · NightLab NL-003 · v0.1.0</p>
+    <p>本页是仓库 <a href="https://github.com/ronfe2/nightlab-003-moodfm">nightlab-003-moodfm</a> 的示例音频 HTML5 播放器（GitHub README 不支持直接内嵌 <code>&lt;audio&gt;</code>，因此提供此静态页面）。</p>
+    <img class="hero" src="assets/MoodFM-GitHub.png" alt="MoodFM">
+  </header>
+
+  <h2>示例音频（Sample Tracks）</h2>
+  <p class="hint">5 首不同生成方式的真实产出（MP3 192 kbps，转码自本地 WAV）。</p>
+  <div class="grid">
+    <div class="track" id="old-letter">
+      <h3>《旧日来信》</h3>
+      <p class="meta">1:00 · P1.5 原曲（本地生成，后续自然续写与定向续写实验的源曲） · <a href="samples/old-letter.mp3">下载 MP3</a></p>
+      <audio controls preload="metadata" src="samples/old-letter.mp3"></audio>
+    </div>
+    <div class="track" id="back-then">
+      <h3>《那时还早》</h3>
+      <p class="meta">3:15 · P2 结构化 ABC 大纲新作（人工 65 小节 outline → 本地生成） · <a href="samples/back-then.mp3">下载 MP3</a></p>
+      <audio controls preload="metadata" src="samples/back-then.mp3"></audio>
+    </div>
+    <div class="track" id="window-light">
+      <h3>《窗边微光》</h3>
+      <p class="meta">1:00 · 自动补曲（8 个预置多样化计划 + 真实本地渲染，不调用 LLM） · <a href="samples/window-light.mp3">下载 MP3</a></p>
+      <audio controls preload="metadata" src="samples/window-light.mp3"></audio>
+    </div>
+    <div class="track" id="afternoon-pages">
+      <h3>《午后书页》</h3>
+      <p class="meta">1:00 · 自动补曲（预置多样化计划 + 真实本地渲染，不调用 LLM） · <a href="samples/afternoon-pages.mp3">下载 MP3</a></p>
+      <audio controls preload="metadata" src="samples/afternoon-pages.mp3"></audio>
+    </div>
+    <div class="track" id="forest-path-new-chapter">
+      <h3>《林间小径 · 新章》</h3>
+      <p class="meta">3:00 · 默认自然续写（原曲条件 + 切点前 PCM 保留 + 10.24 s 交叉淡化；不调用 LLM） · <a href="samples/forest-path-new-chapter.mp3">下载 MP3</a></p>
+      <audio controls preload="metadata" src="samples/forest-path-new-chapter.mp3"></audio>
+    </div>
+  </div>
+
+  <h2>定向续写对照（W1 / W2 / S46）<span class="pill">实验性 · 手工条件</span></h2>
+  <p class="hint">同源《旧日来信》(G2b)、同切点 46.16 s、同 seed 31220、同 180 s、除 LM prefix 文本外参数完全相同。三者前 46.16 s 逐采样一致，且 46.16–56.4 s 共享 10.24 s 的 pending 交叉淡化——建议从 <b>0:56</b> 之后开始对比（每项下方有「跳到 0:56」）。W1/W2 为手工编写的 LM 条件，不是 Qwen4 自动生成；实验性、单源单 seed 单用户单样本，不构成稳定控制结论。</p>
+  <div class="grid">
+    <div class="track" id="s46-original">
+      <h3>S46 · 原条件对照 <span class="pill">Control</span></h3>
+      <p class="meta">2:59 · 原始 LM 条件（原曲 caption） · <a href="samples/s46-original.mp3">下载 MP3</a></p>
+      <div class="row"><audio id="au-s46" controls preload="metadata" src="samples/s46-original.mp3"></audio><button onclick="jump56('au-s46')">跳到 0:56 ▶</button></div>
+    </div>
+    <div class="track" id="w1-woodwind">
+      <h3>W1 · 轻盈、跳跃、明亮、木管主导 <span class="pill">Hand-written condition</span></h3>
+      <p class="meta">3:00 · 重建 LM prefix：木管新主题 / 节奏更活泼 / 弱化持续大提琴低音 / 温暖收尾（保持 78 BPM · D major · 同 seed）。切点后 token 与 S46 一致率 0.18%，中段 onset 密度 3.90/s、谱质心 310 Hz、后段低频占比 0.501。 · <a href="samples/w1-woodwind.mp3">下载 MP3</a></p>
+      <div class="row"><audio id="au-w1" controls preload="metadata" src="samples/w1-woodwind.mp3"></audio><button onclick="jump56('au-w1')">跳到 0:56 ▶</button></div>
+    </div>
+    <div class="track" id="w2-calm">
+      <h3>W2 · 温暖、沉静、内省、中低音区 <span class="pill">Hand-written condition</span></h3>
+      <p class="meta">3:00 · 重建 LM prefix：中低音区为主 / 柔和连贯弦乐 + 克制钢琴 / 长乐句、更稀疏 / 避免跳跃木管与明亮打击（保持 78 BPM · D major · 同 seed）。切点后 token 与 S46 一致率 0.06%，中段谱质心 261 Hz、后段低频占比 0.721。 · <a href="samples/w2-calm.mp3">下载 MP3</a></p>
+      <div class="row"><audio id="au-w2" controls preload="metadata" src="samples/w2-calm.mp3"></audio><button onclick="jump56('au-w2')">跳到 0:56 ▶</button></div>
+    </div>
+  </div>
+  <p class="hint">盲测（单用户）：W1/W2/S46 方向判断 3/3 正确；评分（1–7）活泼 W2 2 / S46 3 / W1 6，明亮 W2 5 / S46 5 / W1 7，沉静 W2 6 / S46 6 / W1 3，接缝/主题保留均 6。局限：单源曲、单 seed、单用户、每条件单样本；`directed_creation` 默认关闭、不在正式界面启用；Qwen4 自动编制 LM prefix 尚未验证。</p>
+
+  <footer>
+    <p>示例音频均为本地项目产出，仅作能力演示。代码 MIT License · 详见仓库 <a href="https://github.com/ronfe2/nightlab-003-moodfm#readme">README</a>。</p>
+    <p>NightLab · <a href="https://github.com/ronfe2/nightlab-001-playerscope">001 · PlayerScope</a> · <a href="https://github.com/ronfe2/nightlab-002-chunk-reflex">002 · Chunk Reflex</a> · <a href="https://github.com/ronfe2/nightlab-003-moodfm">003 · MoodFM</a></p>
+  </footer>
+</main>
+<script>
+  function jump56(id) {
+    var a = document.getElementById(id);
+    if (!a) return;
+    a.currentTime = 56;
+    a.play().catch(function () {});
+    a.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  // support linking to a track anchor: pause others
+  document.querySelectorAll("audio").forEach(function (a) {
+    a.addEventListener("play", function () {
+      document.querySelectorAll("audio").forEach(function (b) { if (b !== a) b.pause(); });
+    });
+  });
+</script>
+</body>
+</html>

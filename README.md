@@ -36,17 +36,35 @@ Status: **v0.1.0** — a two-day NightLab build (2026-12-19/20), frozen for publ
 
 ## 示例音频（Sample Tracks）
 
-以下 5 首示例来自本项目的真实本地生成结果，转码为 **MP3 192 kbps**（48 kHz 立体声，体积约为原始 WAV 的 1/5）便于试听。点击标题即可在 GitHub 打开并播放/下载；仓库只包含这 5 个示例文件，模型权重、完整曲库与个人数据不随仓库分发。
+以下示例来自本项目的真实本地生成结果，转码为 **MP3 192 kbps**（48 kHz 立体声，体积约为原始 WAV 的 1/5）便于试听。仓库共包含 8 个示例 MP3（合计约 25 MB），模型权重、完整曲库与个人数据不随仓库分发。
 
-| 示例 | 时长 | 生成方式 | 大小 |
-|---|---|---|---|
-| [《旧日来信》](samples/old-letter.mp3) | 1:00 | P1.5 原曲（ACE Music 本地生成，后续"自然续写"与"定向续写"实验的源曲） | 1.4 MB |
-| [《那时还早》](samples/back-then.mp3) | 3:15 | P2 结构化 ABC 大纲新作（人工 65 小节 outline → 本地生成） | 4.7 MB |
-| [《窗边微光》](samples/window-light.mp3) | 1:00 | 自动补曲（预置多样化计划 + 真实本地渲染，无 LLM） | 1.4 MB |
-| [《午后书页》](samples/afternoon-pages.mp3) | 1:00 | 自动补曲（预置多样化计划 + 真实本地渲染，无 LLM） | 1.4 MB |
-| [《林间小径 · 新章》](samples/forest-path-new-chapter.mp3) | 3:00 | 默认自然续写（原曲条件 + 切点前 PCM 保留 + 10.24 s 交叉淡化；不调用 LLM） | 4.3 MB |
+> **关于在 README 里直接嵌入播放器**：GitHub README 的 HTML 清洗会剥离 `<audio>` / `<video>` 标签（实测渲染为空），也不支持用仓库内相对路径直接内嵌播放器。因此这里提供两件事：① 轻量静态试听页（GitHub Pages，`player.html`，原生 HTML5 `<audio>` 播放器、支持单曲循环/下载）；② 每个示例的 MP3 文件链接。点击「▶ 试听」打开播放器页对应曲目。
 
-> 说明：示例音频均为项目产出，仅作能力演示；并非商业音乐发行。原始 WAV 保留在本地私有版本，仓库内只放这 5 个 MP3（合计约 13 MB）。其中《窗边微光》《午后书页》为自动补曲示例；《林间小径 · 新章》为默认 `inspiration_only` 自然续写示例；实验性的 `directed_creation`（定向续写）默认关闭，不在这 5 首示例中。
+| 示例 | 试听 | 时长 | 生成方式 | 文件大小 |
+|---|---|---|---|---|
+| 《旧日来信》 | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#old-letter) · [文件](samples/old-letter.mp3) | 1:00 | P1.5 原曲（ACE Music 本地生成，后续"自然续写"与"定向续写"实验的源曲） | 1.4 MB |
+| 《那时还早》 | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#back-then) · [文件](samples/back-then.mp3) | 3:15 | P2 结构化 ABC 大纲新作（人工 65 小节 outline → 本地生成） | 4.7 MB |
+| 《窗边微光》 | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#window-light) · [文件](samples/window-light.mp3) | 1:00 | 自动补曲（预置多样化计划 + 真实本地渲染，无 LLM） | 1.4 MB |
+| 《午后书页》 | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#afternoon-pages) · [文件](samples/afternoon-pages.mp3) | 1:00 | 自动补曲（预置多样化计划 + 真实本地渲染，无 LLM） | 1.4 MB |
+| 《林间小径 · 新章》 | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#forest-path-new-chapter) · [文件](samples/forest-path-new-chapter.mp3) | 3:00 | 默认自然续写（原曲条件 + 切点前 PCM 保留 + 10.24 s 交叉淡化；不调用 LLM） | 4.3 MB |
+
+> 说明：示例音频均为项目产出，仅作能力演示；并非商业音乐发行。原始 WAV 保留在本地私有版本。
+
+## 定向续写对照案例（W1 / W2 / S46）
+
+这是一次**实验性**的定向续写对照（`directed_creation`，默认关闭，不在正式界面启用）：让「续写意图」真正进入 **LM prefix**（而不是只改 DiT caption）。三首均来自同一首原曲《旧日来信》（G2b）、同一 seed 31220、同一切点 46.16 s、同一 180 s 时长、除 LM prefix 文本外其他采样/窗口参数完全相同；切点前 46.16 s 的 music tokens 与 PCM 逐采样一致，46.16–56.4 s 共享 10.24 s 的待处理音频交叉淡化——**建议从 0:56 之后开始对比**（试听页每首都有「跳到 0:56」按钮）。
+
+| 版本 | LM prefix 条件（手工编写） | 试听 | 时长 | 文件大小 |
+|---|---|---|---|---|
+| **S46 · 原条件对照** | 原曲 caption 原样（自然续写基线） | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#s46-original) · [文件](samples/s46-original.mp3) | 2:59 | 4.3 MB |
+| **W1 · 明快木管** | 轻盈、跳跃、明亮；木管主奏新主题、节奏更活泼、弱化持续大提琴低音、回到温暖安静收尾（保持 78 BPM · D major） | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#w1-woodwind) · [文件](samples/w1-woodwind.mp3) | 3:00 | 4.3 MB |
+| **W2 · 沉静弦乐** | 温暖、沉静、内省；中低音区为主、柔和连贯弦乐 + 克制钢琴、长乐句更稀疏、避免跳跃木管与明亮打击（保持 78 BPM · D major） | [▶ 试听](https://ronfe2.github.io/nightlab-003-moodfm/player.html#w2-calm) · [文件](samples/w2-calm.mp3) | 3:00 | 4.3 MB |
+
+**客观证据（切点后）**：token 一致率 W1 vs S46 = 0.18%、W2 vs S46 = 0.06%、W1 vs W2 = 0.12%（首差均在切点首帧）；latent 差 mean|Δ| ≈ 0.225（仅改 DiT caption 时的 18 倍）；方向代理（S46 / W1 / W2）：中段 onset 密度 3.23 / 3.90 / 3.56 每秒，谱质心 239 / 310 / 261 Hz，后段低频占比 0.714 / 0.501 / 0.721；能量/调性保持原曲方向。
+
+**单用户盲测**：W1/W2/S46 匿名方向判断 **3/3 正确**；评分（1–7，W2/S46/W1）：活泼 2/3/6、明亮 5/5/7、流畅 5/6/6、沉静 6/6/3、接缝 6/6/6、原主题保留 6/6/6、喜好 5/6/6；W1 备注「很可爱的木管，再加上后面的同旋律提琴，很不错」。
+
+> 局限（务必注意）：这是单源曲、单 seed、单用户、每条件单样本的对照；W1/W2 的条件是**手工编写**的 LM prefix，不是 Qwen4 自动生成；`directed_creation` 默认关闭、不在正式界面启用；**不声称用户留言已经能够稳定控制音乐**，Qwen4 自动编制 LM prefix 的效果仍待验证。完整脱敏数据见 [`docs/EXPERIMENTS.md`](docs/EXPERIMENTS.md)。
 
 ## 快速开始（Quick Start）
 
@@ -78,7 +96,7 @@ bash p3/stop.sh             # 停止
 ```
 
 - 首次启动会自动初始化 SQLite（`p3/data/moodfm.sqlite3`）并同源托管 `p3/frontend/index.html`。
-- 仓库**只包含** `samples/` 下 5 首示例 MP3；实验阶段的基线曲目 WAV、曲库种子数据与个人偏好档案（含真实试听评分/留言，保持私有）不包含在内。空库也能启动服务并浏览界面；要获得完整曲库，请用 `p2/p2_run.py` / `p2.5/p25_run.py` / `p3.7/scripts/` 等实验脚本自行生成，或通过 API / SQLite 导入你自己的曲目与元数据（接口见 `p3/API.md`）。
+- 仓库**只包含** `samples/` 下 8 首示例 MP3（5 首常规示例 + W1/W2/S46 定向续写对照）；实验阶段的基线曲目 WAV、曲库种子数据与个人偏好档案（含真实试听评分/留言，保持私有）不包含在内。空库也能启动服务并浏览界面；要获得完整曲库，请用 `p2/p2_run.py` / `p2.5/p25_run.py` / `p3.7/scripts/` 等实验脚本自行生成，或通过 API / SQLite 导入你自己的曲目与元数据（接口见 `p3/API.md`）。
 - 可选：`bash p3/start.sh --with-qwen4` 会启动本地 llama.cpp OpenAI-compatible 服务（仅实验性 `directed_creation` 使用，需设置 `QWEN4_SERVE_DIR`）；不启用时普通续写与自动补曲完全不调用 LLM。
 - 真实渲染在独立子进程中运行（`p3/scripts/real_render.py`），完成后释放内存。
 
@@ -106,7 +124,7 @@ bash p3/stop.sh             # 停止
 
 ### 实验性能力（默认关闭，不在正式界面启用）
 
-- **定向续写 `directed_creation`（实验性）**：重建 LM 文本/plan prefix（chat caption 与 plan caption 两处）并保留切点前 music tokens 重新 prefill，尝试让续写意图进入 token 生成。实验证据：同源同 seed 三向对照（W1 明快木管 / W2 沉静弦乐 / S46 原条件）单用户盲测方向识别 3/3；切点后 token 一致率 0.18% / 0.06%，latent 差约 0.225（caption-only 的 18 倍）。**局限：单源曲、单 seed、单用户、每条件单样本；实验中的条件为手工编写；Qwen4 自动把留言编译为 LM prefix 的效果尚未验证。** 因此不默认开放，也不声称用户留言已能稳定控制音乐；是否启用由使用者决定（`p3/config/directed_creation.json` 或环境变量）。
+- **定向续写 `directed_creation`（实验性）**：重建 LM 文本/plan prefix（chat caption 与 plan caption 两处）并保留切点前 music tokens 重新 prefill，尝试让续写意图进入 token 生成。实验证据（**可直接试听**：见上方「定向续写对照案例 W1 / W2 / S46」）：同源同 seed 三向对照（W1 明快木管 / W2 沉静弦乐 / S46 原条件）单用户盲测方向识别 3/3；切点后 token 一致率 0.18% / 0.06%，latent 差约 0.225（caption-only 的 18 倍）。**局限：单源曲、单 seed、单用户、每条件单样本；实验中的条件为手工编写；Qwen4 自动把留言编译为 LM prefix 的效果尚未验证。** 因此不默认开放，也不声称用户留言已能稳定控制音乐；是否启用由使用者决定（`p3/config/directed_creation.json` 或环境变量）。
 - **LLM 直接生成 ABC 乐谱**：实测输出过短/重复/无和弦（16 小节、37 音符），正式默认不强制使用。
 
 ## 技术架构（Architecture）
@@ -157,9 +175,9 @@ p3/config/*.json        电台计划池、补曲策略、留白、实验开关
 
 ## 数据、许可与第三方（Data, License & Third-party）
 
-- **本仓库不包含**：模型权重（约 10 GB）、生成/运行缓存、原始 WAV/实验音频（仅含 `samples/` 下 5 首演示 MP3）、SQLite 用户数据库、私人留言与个人记忆、真实偏好档案、个人路径/内部 URL/身份信息/密钥、未确认许可的第三方原型页面。
+- **本仓库不包含**：模型权重（约 10 GB）、生成/运行缓存、原始 WAV/实验音频（仅含 `samples/` 下 8 首演示 MP3）、SQLite 用户数据库、私人留言与个人记忆、真实偏好档案、个人路径/内部 URL/身份信息/密钥、未确认许可的第三方原型页面。
 - **第三方资源**：ACE Music（源码与权重）、可选本地 LLM（llama.cpp / Ollama）、Python 依赖均不随本仓库打包；安装与使用请遵循各自许可。详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
-- **本项目代码与示例音频**：代码见 [`LICENSE`](LICENSE)（MIT）；`samples/` 中的 5 首 MP3 为本项目本地生成产出，仅作能力演示使用。
+- **本项目代码与示例音频**：代码见 [`LICENSE`](LICENSE)（MIT）；`samples/` 中的 8 首 MP3 为本项目本地生成产出，仅作能力演示使用。
 - 题记经作者本人授权公开；其余个人留言、个人记忆、真实偏好档案与原始用户反馈保持私有。
 
 ## NightLab
