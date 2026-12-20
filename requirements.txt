@@ -1,0 +1,9 @@
+# Core Python dependencies (install in a venv; Python 3.11+ recommended)
+numpy>=1.26
+scipy>=1.11
+soundfile>=0.12
+transformers>=4.40
+# ACE Music V1 Flash (MLX) runtime: install per upstream instructions
+# https://github.com/ace-step/ACE-Step (v0.3.2, commit 9ceb015)
+#   - MLX runtime + audio stack (mlx, mlx-dspark, etc.) come from the ACE Music MLX installer
+#   - macOS / Apple Silicon only

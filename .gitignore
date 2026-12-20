@@ -1,0 +1,32 @@
+# local runtime & private data — never commit
+.runtime/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# models (large weights; install separately)
+models/
+ace-music/
+
+# local database, audio, caches, logs, generated states
+p3/data/
+p3/library/
+p3/works/
+p3/audio/
+p3/tmp/
+p3/logs/
+p3/screenshots/
+out/
+runs/
+meta/
+
+# audio & numpy artifacts
+*.wav
+*.mp3
+*.m4a
+*.f32
+*.npz
+*.npy
+*.npy.gz

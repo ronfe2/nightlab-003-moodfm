@@ -1,0 +1,231 @@
+{
+ "note": "P4.1 radio_fill 预置多样化曲目计划（无 LLM 生成；每首实际调用 ACE 渲染）",
+ "plans": [
+  {
+   "plan_id": "radio_01",
+   "display_title": "窗边微光",
+   "style": "warm acoustic folk ballad",
+   "mood": [
+    "温暖",
+    "安静",
+    "傍晚"
+   ],
+   "tempo_bpm": 76,
+   "key": "C major",
+   "time_signature": "4",
+   "lead_instrument": "fingerpicked steel guitar",
+   "supporting_instruments": [
+    "soft felt piano",
+    "warm upright bass",
+    "light frame drum"
+   ],
+   "instrument_register": "mid",
+   "rhythmic_pattern": "slow lilting 4/4 with gentle syncopation",
+   "melodic_motif": "simple rising and falling phrase answered by piano",
+   "intended_context": [
+    "evening_work",
+    "relax"
+   ],
+   "caption": "Warm acoustic folk instrumental at 76 BPM in C major, no vocals. Fingerpicked steel guitar leads a gentle rising and falling melody, answered by soft felt piano, warm upright bass and a light frame drum; unhurried, intimate, low distraction, natural gentle ending.",
+   "plan_caption": "warm acoustic folk ballad — mood: 温暖, 安静, 傍晚; lead: fingerpicked steel guitar; supporting: soft felt piano, warm upright bass, light frame drum; rhythm: slow lilting 4/4 with gentle syncopation; motif: simple rising and falling phrase answered by piano. Warm acoustic folk instrumental at 76 BPM in C major, no vocals. Fingerpicked steel guitar leads a gentle rising and falling melody, answered by soft felt piano, warm upright bass and a light frame drum; unhurried, intimate, low distraction, natural gentle ending."
+  },
+  {
+   "plan_id": "radio_02",
+   "display_title": "午后书页",
+   "style": "light neo-soul rhodes groove",
+   "mood": [
+    "松弛",
+    "温暖",
+    "慵懒"
+   ],
+   "tempo_bpm": 88,
+   "key": "F major",
+   "time_signature": "4",
+   "lead_instrument": "rhodes electric piano",
+   "supporting_instruments": [
+    "nylon guitar comping",
+    "round electric bass",
+    "brushed kit"
+   ],
+   "instrument_register": "mid",
+   "rhythmic_pattern": "laid-back 4/4 groove with soft offbeats",
+   "melodic_motif": "short three-note hook with conversational answers",
+   "intended_context": [
+    "relax",
+    "evening_work"
+   ],
+   "caption": "Light neo-soul instrumental at 88 BPM in F major, no vocals. Laid-back Rhodes electric piano plays a short conversational hook, nylon guitar comping, round electric bass and brushed kit keep a soft groove; warm, unhurried, low distraction, gentle ending.",
+   "plan_caption": "light neo-soul rhodes groove — mood: 松弛, 温暖, 慵懒; lead: rhodes electric piano; supporting: nylon guitar comping, round electric bass, brushed kit; rhythm: laid-back 4/4 groove with soft offbeats; motif: short three-note hook with conversational answers. Light neo-soul instrumental at 88 BPM in F major, no vocals. Laid-back Rhodes electric piano plays a short conversational hook, nylon guitar comping, round electric bass and brushed kit keep a soft groove; warm, unhurried, low distraction, gentle ending."
+  },
+  {
+   "plan_id": "radio_03",
+   "display_title": "林间晨雾",
+   "style": "chamber woodwind tone poem",
+   "mood": [
+    "轻盈",
+    "清澈",
+    "自然"
+   ],
+   "tempo_bpm": 70,
+   "key": "G major",
+   "time_signature": "4",
+   "lead_instrument": "solo flute",
+   "supporting_instruments": [
+    "clarinet",
+    "soft harp",
+    "light cello"
+   ],
+   "instrument_register": "mid-high",
+   "rhythmic_pattern": "flowing 4/4 with dotted lift",
+   "melodic_motif": "rising fourth then stepwise descent",
+   "intended_context": [
+    "focus",
+    "read",
+    "relax"
+   ],
+   "caption": "Chamber instrumental at 70 BPM in G major, no vocals. Solo flute sings a rising fourth then stepwise descent over clarinet, soft harp and light cello; airy, clear, calm and gently flowing, plenty of space, natural gentle ending.",
+   "plan_caption": "chamber woodwind tone poem — mood: 轻盈, 清澈, 自然; lead: solo flute; supporting: clarinet, soft harp, light cello; rhythm: flowing 4/4 with dotted lift; motif: rising fourth then stepwise descent. Chamber instrumental at 70 BPM in G major, no vocals. Solo flute sings a rising fourth then stepwise descent over clarinet, soft harp and light cello; airy, clear, calm and gently flowing, plenty of space, natural gentle ending."
+  },
+  {
+   "plan_id": "radio_04",
+   "display_title": "街角咖啡",
+   "style": "warm nylon bossa",
+   "mood": [
+    "轻松",
+    "温暖",
+    "晚间"
+   ],
+   "tempo_bpm": 96,
+   "key": "D major",
+   "time_signature": "4",
+   "lead_instrument": "nylon guitar",
+   "supporting_instruments": [
+    "soft piano",
+    "upright bass",
+    "shaker"
+   ],
+   "instrument_register": "mid",
+   "rhythmic_pattern": "gentle bossa nova pulse",
+   "melodic_motif": "breezy looping two-bar hook with variation",
+   "intended_context": [
+    "relax",
+    "evening_work"
+   ],
+   "caption": "Warm bossa nova instrumental at 96 BPM in D major, no vocals. Nylon guitar carries a breezy two-bar hook with soft piano countermelody, upright bass and a light shaker; relaxed, warm, low distraction, gentle fade-out ending.",
+   "plan_caption": "warm nylon bossa — mood: 轻松, 温暖, 晚间; lead: nylon guitar; supporting: soft piano, upright bass, shaker; rhythm: gentle bossa nova pulse; motif: breezy looping two-bar hook with variation. Warm bossa nova instrumental at 96 BPM in D major, no vocals. Nylon guitar carries a breezy two-bar hook with soft piano countermelody, upright bass and a light shaker; relaxed, warm, low distraction, gentle fade-out ending."
+  },
+  {
+   "plan_id": "radio_05",
+   "display_title": "星夜慢车",
+   "style": "ambient electronic drift",
+   "mood": [
+    "静谧",
+    "夜晚",
+    "沉浸"
+   ],
+   "tempo_bpm": 72,
+   "key": "A minor",
+   "time_signature": "4",
+   "lead_instrument": "warm analog pad",
+   "supporting_instruments": [
+    "glass bells",
+    "soft sub bass",
+    "tape texture"
+   ],
+   "instrument_register": "mid",
+   "rhythmic_pattern": "slow spacious pulse",
+   "melodic_motif": "slow four-note rising motif on glass bells",
+   "intended_context": [
+    "sleep",
+    "relax",
+    "focus"
+   ],
+   "caption": "Ambient electronic instrumental at 72 BPM in A minor, no vocals. Warm analog pad floats around a slow four-note glass bell motif, soft sub bass and tape texture; spacious, calm, night-time, no sharp highs, natural gentle ending.",
+   "plan_caption": "ambient electronic drift — mood: 静谧, 夜晚, 沉浸; lead: warm analog pad; supporting: glass bells, soft sub bass, tape texture; rhythm: slow spacious pulse; motif: slow four-note rising motif on glass bells. Ambient electronic instrumental at 72 BPM in A minor, no vocals. Warm analog pad floats around a slow four-note glass bell motif, soft sub bass and tape texture; spacious, calm, night-time, no sharp highs, natural gentle ending."
+  },
+  {
+   "plan_id": "radio_06",
+   "display_title": "旧唱片机",
+   "style": "nostalgic parlor piano",
+   "mood": [
+    "怀旧",
+    "温柔",
+    "沉静"
+   ],
+   "tempo_bpm": 68,
+   "key": "Bb major",
+   "time_signature": "4",
+   "lead_instrument": "felt upright piano",
+   "supporting_instruments": [
+    "soft string quartet",
+    "upright bass"
+   ],
+   "instrument_register": "mid-low",
+   "rhythmic_pattern": "slow waltz-like 4/4 lilt",
+   "melodic_motif": "singing four-bar piano line with string answers",
+   "intended_context": [
+    "read",
+    "evening_work"
+   ],
+   "caption": "Nostalgic parlor instrumental at 68 BPM in Bb major, no vocals. Felt upright piano carries a singing four-bar line, answered by soft string quartet and upright bass; warm, tender, introspective, unhurried, gentle fade-out ending.",
+   "plan_caption": "nostalgic parlor piano — mood: 怀旧, 温柔, 沉静; lead: felt upright piano; supporting: soft string quartet, upright bass; rhythm: slow waltz-like 4/4 lilt; motif: singing four-bar piano line with string answers. Nostalgic parlor instrumental at 68 BPM in Bb major, no vocals. Felt upright piano carries a singing four-bar line, answered by soft string quartet and upright bass; warm, tender, introspective, unhurried, gentle fade-out ending."
+  },
+  {
+   "plan_id": "radio_07",
+   "display_title": "海岸小站",
+   "style": "gentle indie folk-pop instrumental",
+   "mood": [
+    "轻松",
+    "开阔",
+    "明亮"
+   ],
+   "tempo_bpm": 92,
+   "key": "E major",
+   "time_signature": "4",
+   "lead_instrument": "clean electric guitar",
+   "supporting_instruments": [
+    "mandolin",
+    "soft piano",
+    "light bass",
+    "hand percussion"
+   ],
+   "instrument_register": "mid",
+   "rhythmic_pattern": "bright strummed 4/4 with light syncopation",
+   "melodic_motif": "two-bar twang hook answered by mandolin",
+   "intended_context": [
+    "relax",
+    "evening_work"
+   ],
+   "caption": "Gentle indie folk-pop instrumental at 92 BPM in E major, no vocals. Clean electric guitar strums a bright two-bar hook, answered by mandolin and soft piano over light bass and hand percussion; cheerful, open, warm, low distraction, natural ending.",
+   "plan_caption": "gentle indie folk-pop instrumental — mood: 轻松, 开阔, 明亮; lead: clean electric guitar; supporting: mandolin, soft piano, light bass, hand percussion; rhythm: bright strummed 4/4 with light syncopation; motif: two-bar twang hook answered by mandolin. Gentle indie folk-pop instrumental at 92 BPM in E major, no vocals. Clean electric guitar strums a bright two-bar hook, answered by mandolin and soft piano over light bass and hand percussion; cheerful, open, warm, low distraction, natural ending."
+  },
+  {
+   "plan_id": "radio_08",
+   "display_title": "夜灯与共",
+   "style": "mellow jazz trio",
+   "mood": [
+    "温暖",
+    "松弛",
+    "夜间"
+   ],
+   "tempo_bpm": 80,
+   "key": "D major",
+   "time_signature": "4",
+   "lead_instrument": "warm vibraphone",
+   "supporting_instruments": [
+    "upright bass",
+    "brushed drums",
+    "soft piano"
+   ],
+   "instrument_register": "mid",
+   "rhythmic_pattern": "gentle swinging 4/4",
+   "melodic_motif": "relaxed call-and-response between vibraphone and piano",
+   "intended_context": [
+    "evening_work",
+    "relax"
+   ],
+   "caption": "Mellow jazz trio instrumental at 80 BPM in D major, no vocals. Warm vibraphone exchanges relaxed melodic phrases with soft piano over walking upright bass and brushed drums; cozy, unhurried, low distraction, gentle ending.",
+   "plan_caption": "mellow jazz trio — mood: 温暖, 松弛, 夜间; lead: warm vibraphone; supporting: upright bass, brushed drums, soft piano; rhythm: gentle swinging 4/4; motif: relaxed call-and-response between vibraphone and piano. Mellow jazz trio instrumental at 80 BPM in D major, no vocals. Warm vibraphone exchanges relaxed melodic phrases with soft piano over walking upright bass and brushed drums; cozy, unhurried, low distraction, gentle ending."
+  }
+ ]
+}

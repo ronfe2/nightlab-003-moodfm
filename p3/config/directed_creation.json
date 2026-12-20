@@ -1,0 +1,1 @@
+{"enabled": false, "note": "实验能力 directed_creation 默认关闭；置 enabled=true 或环境变量 MOODFM_DIRECTED_CREATION=1 才启用（P4 验收后由用户决定）"}

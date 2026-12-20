@@ -1,0 +1,14 @@
+{
+ "enabled_by_default": true,
+ "new_music_target": 5,
+ "new_music_low_water": 2,
+ "new_music_ratio_target": 0.65,
+ "same_track_cooldown_min": 30,
+ "recent_fatigue_window": 3,
+ "max_generate_per_round": 3,
+ "max_generate_per_day": 8,
+ "max_unplayed_new": 8,
+ "require_player_active": true,
+ "player_active_window_sec": 150,
+ "note": "P4.1 自动新音乐补充策略（可在 kv auto_radio_fill 手动关闭）"
+}
