@@ -34,6 +34,20 @@ Status: **v0.1.0** — a two-day NightLab build (2026-12-19/20), frozen for publ
 | ![我的作品](assets/screenshot-works.png) | ![灵感草稿](assets/screenshot-draft.png) |
 | 我的作品与作品详情（当时的灵感 / 我的记忆 / 回到当时 / 下载 WAV / 音乐明信片） | 固定高度的「写完这首歌」草稿交互（留言作为灵感记录） |
 
+## 示例音频（Sample Tracks）
+
+以下 5 首示例来自本项目的真实本地生成结果，转码为 **MP3 192 kbps**（48 kHz 立体声，体积约为原始 WAV 的 1/5）便于试听。点击标题即可在 GitHub 打开并播放/下载；仓库只包含这 5 个示例文件，模型权重、完整曲库与个人数据不随仓库分发。
+
+| 示例 | 时长 | 生成方式 | 大小 |
+|---|---|---|---|
+| [《旧日来信》](samples/old-letter.mp3) | 1:00 | P1.5 原曲（ACE Music 本地生成，后续"自然续写"与"定向续写"实验的源曲） | 1.4 MB |
+| [《那时还早》](samples/back-then.mp3) | 3:15 | P2 结构化 ABC 大纲新作（人工 65 小节 outline → 本地生成） | 4.7 MB |
+| [《窗边微光》](samples/window-light.mp3) | 1:00 | 自动补曲（预置多样化计划 + 真实本地渲染，无 LLM） | 1.4 MB |
+| [《午后书页》](samples/afternoon-pages.mp3) | 1:00 | 自动补曲（预置多样化计划 + 真实本地渲染，无 LLM） | 1.4 MB |
+| [《林间小径 · 新章》](samples/forest-path-new-chapter.mp3) | 3:00 | 默认自然续写（原曲条件 + 切点前 PCM 保留 + 10.24 s 交叉淡化；不调用 LLM） | 4.3 MB |
+
+> 说明：示例音频均为项目产出，仅作能力演示；并非商业音乐发行。原始 WAV 保留在本地私有版本，仓库内只放这 5 个 MP3（合计约 13 MB）。其中《窗边微光》《午后书页》为自动补曲示例；《林间小径 · 新章》为默认 `inspiration_only` 自然续写示例；实验性的 `directed_creation`（定向续写）默认关闭，不在这 5 首示例中。
+
 ## 快速开始（Quick Start）
 
 > 模型权重、实验音频与个人数据**不随仓库分发**。仓库包含服务代码、正式前端、配置、实验脚本与公开文档。
@@ -64,7 +78,7 @@ bash p3/stop.sh             # 停止
 ```
 
 - 首次启动会自动初始化 SQLite（`p3/data/moodfm.sqlite3`）并同源托管 `p3/frontend/index.html`。
-- 仓库**不包含**实验阶段的基线曲目音频、曲库种子数据与个人偏好档案（它们含真实试听评分/留言，保持私有）。空库也能启动服务并浏览界面；要获得可播放曲库，请用 `p2/p2_run.py` / `p2.5/p25_run.py` / `p3.7/scripts/` 等实验脚本自行生成，或通过 API / SQLite 导入你自己的曲目与元数据（接口见 `p3/API.md`）。
+- 仓库**只包含** `samples/` 下 5 首示例 MP3；实验阶段的基线曲目 WAV、曲库种子数据与个人偏好档案（含真实试听评分/留言，保持私有）不包含在内。空库也能启动服务并浏览界面；要获得完整曲库，请用 `p2/p2_run.py` / `p2.5/p25_run.py` / `p3.7/scripts/` 等实验脚本自行生成，或通过 API / SQLite 导入你自己的曲目与元数据（接口见 `p3/API.md`）。
 - 可选：`bash p3/start.sh --with-qwen4` 会启动本地 llama.cpp OpenAI-compatible 服务（仅实验性 `directed_creation` 使用，需设置 `QWEN4_SERVE_DIR`）；不启用时普通续写与自动补曲完全不调用 LLM。
 - 真实渲染在独立子进程中运行（`p3/scripts/real_render.py`），完成后释放内存。
 
@@ -143,9 +157,9 @@ p3/config/*.json        电台计划池、补曲策略、留白、实验开关
 
 ## 数据、许可与第三方（Data, License & Third-party）
 
-- **本仓库不包含**：模型权重（约 10 GB）、生成/运行缓存、任何音频（`*.wav` 等）、SQLite 用户数据库、私人留言与个人记忆、真实偏好档案、个人路径/内部 URL/身份信息/密钥、未确认许可的第三方原型页面。
+- **本仓库不包含**：模型权重（约 10 GB）、生成/运行缓存、原始 WAV/实验音频（仅含 `samples/` 下 5 首演示 MP3）、SQLite 用户数据库、私人留言与个人记忆、真实偏好档案、个人路径/内部 URL/身份信息/密钥、未确认许可的第三方原型页面。
 - **第三方资源**：ACE Music（源码与权重）、可选本地 LLM（llama.cpp / Ollama）、Python 依赖均不随本仓库打包；安装与使用请遵循各自许可。详见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
-- **本项目代码许可**：见 [`LICENSE`](LICENSE)（MIT）。
+- **本项目代码与示例音频**：代码见 [`LICENSE`](LICENSE)（MIT）；`samples/` 中的 5 首 MP3 为本项目本地生成产出，仅作能力演示使用。
 - 题记经作者本人授权公开；其余个人留言、个人记忆、真实偏好档案与原始用户反馈保持私有。
 
 ## NightLab

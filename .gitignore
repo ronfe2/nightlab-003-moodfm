@@ -25,6 +25,7 @@ meta/
 # audio & numpy artifacts
 *.wav
 *.mp3
+!samples/*.mp3
 *.m4a
 *.f32
 *.npz
