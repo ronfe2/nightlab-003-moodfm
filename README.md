@@ -167,3 +167,19 @@ p3/config/*.json        电台计划池、补曲策略、留白、实验开关
 NL-003 · MoodFM 是 [NightLab](https://github.com/ronfe2) 周末个人 Hackathon 的第三期（NL-001 Player Scope、NL-002 Chunk Reflex、NL-003 MoodFM）。以个人兴趣、技术探索与创造体验为核心，不依据流量决定选题；分享不是强制交付。
 
 *2026-12-19/20 · v0.1.0*
+
+<!-- nightlab:begin -->
+
+---
+
+![夜航 NightLab](assets/NightLab-banner.png)
+
+**夜航是我留给好奇心的周末。**
+
+我会挑一个自己真想弄明白的问题，趁周末夜里有几个小时空闲，和 AI 一起做出一个能亲手试试的东西。尽量在自己的电脑上跑，自己做第一个用户。收工时，把做出来的东西、踩过的坑和没想明白的地方一起放在这里。
+
+选题只凭兴致。要是你也好奇，欢迎上船。
+
+[001 · PlayerScope](https://github.com/ronfe2/nightlab-001-playerscope)　·　[002 · Chunk Reflex](https://github.com/ronfe2/nightlab-002-chunk-reflex)　·　[003 · MoodFM](https://github.com/ronfe2/nightlab-003-moodfm)
+
+<!-- nightlab:end -->
