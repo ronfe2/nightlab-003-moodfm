@@ -72,7 +72,7 @@ Status: **v0.1.0** — a two-day NightLab build (2026-12-19/20), frozen for publ
 
 ### 1. 环境准备
 
-- macOS + Apple Silicon（开发与测试环境：M3 Max 40 核 / 64 GB，macOS 15.7.4）
+- macOS + Apple Silicon（开发机：M3 Max 40 核 / 64 GB；初始开发于 macOS 15.7.4，系统升级后大部分实验与代码在 **macOS 27.3（Build 26C62，Darwin 27.3.0）** 下完成，并已在新系统下做过本地服务启动与前端加载冒烟验证）
 - Python 3.11+（开发用 3.13；建议独立 venv）
 - 可选：Node.js（仅重新构建前端时需要）
 
@@ -108,7 +108,7 @@ bash p3/stop.sh             # 停止
 | 磁盘 | 模型约 10.2 GB + Python 环境约 1 GB + 每首 60 s WAV 约 17 MB；生成中间状态按会话保存 |
 | 耗时 | 60 s 曲目冷启动渲染约 52–78 s；180 s 自然续写（warm）约 92–94 s（7 个 DiT 窗口 + decoder） |
 | 进程 | 服务为单进程 Python（空闲约 50 MB）；ACE 仅渲染时由子进程加载；可选本地 LLM 仅实验模式按需启动 |
-| 平台 | 仅 macOS / Apple Silicon（MLX）；不依赖云端付费 API |
+| 平台 | 仅 macOS / Apple Silicon（MLX）；开发机 macOS 15.7.4 → **macOS 27.3**（多数实验与代码在升级后的新系统下完成）；不依赖云端付费 API |
 
 ## 已验证能力与实验性能力
 
